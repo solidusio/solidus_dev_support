@@ -136,7 +136,7 @@ RSpec.describe "Create extension" do
 
   def check_sandbox
     cd(install_path) do
-      command = 'bin/rails-sandbox runner "puts %{The version of SolidusTestExtension is #{SolidusTestExtension::VERSION}}"'
+      command = %(bin/rails-sandbox runner "puts %{The version of SolidusTestExtension is \#{SolidusTestExtension::VERSION}}")
 
       first_run_output = sh(command)
       expect(first_run_output).to include("Creating the sandbox app...")
