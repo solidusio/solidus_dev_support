@@ -33,20 +33,39 @@ jobs:
           - "v4.3"
           - "v4.4"
           - "v4.5"
+          - "v4.6"
+          - "v4.7"
+          - "v4.8"
           - "main"
         database:
           - "postgresql"
           - "mysql"
           - "sqlite"
         exclude:
+          # Solidus 4.3 does not support Rails 7.2+
           - rails-version: "7.2"
             solidus-branch: "v4.3"
-          - ruby-version: "3.1"
-            rails-version: "8.0"
           - solidus-branch: "v4.3"
             rails-version: "8.0"
+          # Solidus 4.4 does not support Rails 8
           - solidus-branch: "v4.4"
             rails-version: "8.0"
+          # Rails 8 requires Ruby >= 3.2
+          - ruby-version: "3.1"
+            rails-version: "8.0"
+          # Solidus 4.7+ / main require Ruby >= 3.2 and Rails >= 7.2
+          - solidus-branch: "v4.7"
+            ruby-version: "3.1"
+          - solidus-branch: "v4.8"
+            ruby-version: "3.1"
+          - solidus-branch: "main"
+            ruby-version: "3.1"
+          - solidus-branch: "v4.7"
+            rails-version: "7.1"
+          - solidus-branch: "v4.8"
+            rails-version: "7.1"
+          - solidus-branch: "main"
+            rails-version: "7.1"
     steps:
       - uses: actions/checkout@v4
       - name: Run extension tests
