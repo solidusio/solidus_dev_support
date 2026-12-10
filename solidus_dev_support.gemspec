@@ -40,6 +40,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "puma", ">= 4.3", "< 7.0"
   spec.add_dependency "rspec_junit_formatter"
   spec.add_dependency "rspec-rails", ">= 6.0", "< 9.0"
+  # Solidus's dummy apps process Active Storage variants with vips.
+  spec.add_dependency "ruby-vips", ">= 2.2.1", "< 3"
   spec.add_dependency "selenium-webdriver", "~> 4.11"
   spec.add_dependency "simplecov-cobertura", "~> 2.1"
   spec.add_dependency "solidus_core", [">= 2.0", "< 5"]
